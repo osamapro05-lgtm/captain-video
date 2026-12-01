@@ -19,7 +19,8 @@ except Exception:
 
 MEDIA_TAG = "media-v1"
 ZIP_NAME = "captain-video-media.zip"
-URL = f"https://github.com/osamapro05-lgtm/captain-video/releases/download/{MEDIA_TAG}/{ZIP_NAME}"
+PARTS = 20                                                    # الـzip متقسّم captain-video-media.zip.001 … .020 (كل جزء ≤ 9 MB)
+BASE = f"https://github.com/osamapro05-lgtm/captain-video/releases/download/{MEDIA_TAG}/"
 
 ROOT = Path(__file__).resolve().parent.parent.parent          # جذر البلجن (فيه video-ad-editor/ و _pkg/)
 HOME = Path(os.environ.get("VAE_HOME") or (Path.home() / ".video-ad-editor"))
@@ -43,21 +44,16 @@ def missing(z):
 def download():
     CACHE.parent.mkdir(parents=True, exist_ok=True)
     tmp = CACHE.with_suffix(".part")
-    log(f"بينزّل المعاينات من GitHub ({URL}) …")
-    with urllib.request.urlopen(URL) as r, open(tmp, "wb") as f:
-        total = int(r.headers.get("Content-Length") or 0)
-        done, last = 0, -1
-        while True:
-            b = r.read(1 << 20)
-            if not b:
-                break
-            f.write(b)
-            done += len(b)
-            if total:
-                pct = done * 100 // total
-                if pct // 5 != last:
-                    last = pct // 5
-                    log(f"  {pct}% ({done // 1048576} من {total // 1048576} MB)")
+    log(f"بينزّل المعاينات من GitHub Release «{MEDIA_TAG}» ({PARTS} جزء، حوالي 180 MB) …")
+    with open(tmp, "wb") as f:
+        for i in range(1, PARTS + 1):
+            with urllib.request.urlopen(f"{BASE}{ZIP_NAME}.{i:03d}") as r:
+                while True:
+                    b = r.read(1 << 20)
+                    if not b:
+                        break
+                    f.write(b)
+            log(f"  {i * 100 // PARTS}% (جزء {i} من {PARTS})")
     os.replace(tmp, CACHE)
 
 
