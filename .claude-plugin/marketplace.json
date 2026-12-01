@@ -1,0 +1,12 @@
+{
+  "name": "captain-plugins",
+  "owner": { "name": "CAPTAIN OSAMA" },
+  "description": "Arabic video editing plugin for Claude Code with editing styles",
+  "plugins": [
+    {
+      "name": "captain-video",
+      "source": "./",
+      "description": "7 skills: reels from talking videos · 3D motion · podcasts · beat-synced montage · covers · editing styles with preview reels · Instagram carousels"
+    }
+  ]
+}

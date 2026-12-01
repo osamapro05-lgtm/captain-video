@@ -1,0 +1,31 @@
+node_modules/
+*.mov
+*.mp4
+.DS_Store
+majed-video.plugin
+dist/
+# أدوات سويفت تنبني محلياً من ملفات .swift (03_cut_zoom.py يبني hdr2sdr) — ما تدخل المستودع ولا الإصدار
+video-ad-editor/scripts/hdr2sdr
+video-ad-editor/scripts/facetrack
+# deep-filter بايناري ينزل محلياً (--extras) — ما يدخل المستودع
+video-ad-editor/bin/
+
+# كاروسيلات المستخدم (شغل مش جزء من البلقن)
+carousels/
+
+# رسم أمثلة الموشن يتولّد محلياً (node render.js) — ما يدخل المستودع
+video-ad-editor/motion/examples/*/renders/
+
+# معاينات ستايلات الموشن (صفحة البلجن)
+__pycache__/
+
+# downloaded third-party YouTube videos + transcripts used for research (large, not ours)
+research/sandcastles/videos/
+
+# فيديوهات المعاينة والـgifs مش جوه الريبو (عشان التسطيب يبقى سريع) — على GitHub Release «media-v1»
+# وبتتنزّل لما تقول «حمّل الـpreview»: python3 video-ad-editor/scripts/46_media.py get
+*.gif
+*.skill
+video-ad-editor/motion/moves/previews/
+video-ad-editor/motion/styles/previews/
+video-ad-editor/styles/*/poster-*.jpg
