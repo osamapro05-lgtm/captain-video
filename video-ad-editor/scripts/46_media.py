@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 """فيديوهات المعاينة (preview) بتاعة الستايلات والحركات — مش جوه الريبو عشان التسطيب والـupdate يبقوا سريعين.
 
-مكانها الأساسي: Google Drive — فولدر Captain Video
-  (`captain_video` في ~/.captain-suite/config.json، الافتراضي «<drive>/_AI Systems/Captain Video»).
-الملفات هناك بنفس مساراتها جوه البلجن (video-ad-editor/styles/<id>/preview-1.mp4 …)، وDrive بيزامنها
-على كل الأجهزة، فالسكريبت بينسخ منها من غير أي تنزيل.
-لو جهاز مفيهوش Drive: بينزّل من GitHub Release «media-v1» (20 جزء) ويحفظ نسخة في ~/.video-ad-editor/media/.
+ليها مكان دايم واحد على كل جهاز، والسكريبت بينسخ منه للبلجن:
+  1. Google Drive — فولدر Captain Video (`captain_video` في ~/.captain-suite/config.json).
+  2. جهاز مفيهوش Drive — فولدر يختاره المستخدم مرة واحدة (`captain_video_previews` في نفس الملف).
+     أول مرة بس بيتنزّل فيه كل حاجة من GitHub Release «media-v1»، وبعد كده نسخ محلي من غير إنترنت.
 
-  python3 scripts/46_media.py status   ← كام معاينة موجودة وكام ناقصة، ومنين هتيجي
-  python3 scripts/46_media.py get      ← «حمّل الـpreview»: من Drive الأول، وGitHub لو Drive مش موجود
+  python3 scripts/46_media.py auto              ← بيتنده لوحده لما صفحة الستايلات أو بنك الحركات تفتح: يكمّل الناقص من المكان الدايم
+  python3 scripts/46_media.py get               ← «حمّل الـpreview»
+  python3 scripts/46_media.py status            ← كام ناقص، ومنين
+  python3 scripts/46_media.py set-folder <path> ← جهاز من غير Drive: الفولدر الدايم (بينزّل فيه أول مرة)
+
+لو مفيش Drive ولا فولدر متحدد، بيطبع سطر يبدأ بـ NEED_FOLDER: ساعتها Claude يسأل المستخدم عن فولدر دايم
+(مش Temp ولا Downloads — حاجة مش هتتمسح، زي D:\\Captain Video Previews) ويشغّل set-folder.
 """
 import json, os, shutil, sys, zipfile, urllib.request
 from pathlib import Path
@@ -26,9 +30,9 @@ BASE = f"https://github.com/osamapro05-lgtm/captain-video/releases/download/{MED
 
 ROOT = Path(__file__).resolve().parent.parent.parent          # جذر البلجن (فيه video-ad-editor/ و _pkg/)
 MANIFEST = ROOT / "video-ad-editor" / "media-manifest.txt"   # كل ملفات المعاينة بمساراتها
-HOME = Path(os.environ.get("VAE_HOME") or (Path.home() / ".video-ad-editor"))
-CACHE = HOME / "media" / f"{MEDIA_TAG}-{ZIP_NAME}"
 SUITE = Path.home() / ".captain-suite" / "config.json"
+NEED = ("NEED_FOLDER: الجهاز ده مفيهوش Drive ولا فولدر دايم للمعاينات. اسأل المستخدم عن فولدر دايم "
+        "(مش Temp ولا Downloads)، وبعدين: python3 scripts/46_media.py set-folder \"<الفولدر>\"")
 
 
 def log(*a):
@@ -40,105 +44,144 @@ def manifest():
             if l.strip() and ".." not in Path(l.strip()).parts]
 
 
-def drive_root():
-    """فولدر Captain Video على Drive (فيه المعاينات كلها)، أو None لو مش موجود على الجهاز ده."""
-    cands = []
+def read_cfg():
     try:
-        cfg = json.loads(SUITE.read_text(encoding="utf-8-sig"))
-        if cfg.get("captain_video"):
-            cands.append(Path(cfg["captain_video"]))
-        for k in ("ai_systems",):
-            if cfg.get(k):
-                cands.append(Path(cfg[k]) / "Captain Video")
-        if cfg.get("drive"):
-            cands.append(Path(cfg["drive"]) / "_AI Systems" / "Captain Video")
+        return json.loads(SUITE.read_text(encoding="utf-8-sig"))
     except Exception:
-        pass
+        return {}
+
+
+def _is_other(p):
+    try:
+        return p.is_dir() and p.resolve() != ROOT.resolve()
+    except Exception:
+        return False
+
+
+def drive_root(cfg):
+    cands = []
+    if cfg.get("captain_video"):
+        cands.append(Path(cfg["captain_video"]))
+    if cfg.get("ai_systems"):
+        cands.append(Path(cfg["ai_systems"]) / "Captain Video")
+    if cfg.get("drive"):
+        cands.append(Path(cfg["drive"]) / "_AI Systems" / "Captain Video")
     for c in cands:
-        try:
-            if c.is_dir() and c.resolve() != ROOT.resolve() and (c / "video-ad-editor").is_dir():
-                return c
-        except Exception:
-            continue
+        if _is_other(c) and (c / "video-ad-editor").is_dir():
+            return c
     return None
+
+
+def source():
+    """(المكان الدايم للمعاينات, نوعه) أو (None, None)."""
+    cfg = read_cfg()
+    d = drive_root(cfg)
+    if d:
+        return d, "Drive"
+    f = cfg.get("captain_video_previews")
+    if f and _is_other(Path(f)):
+        return Path(f), "الفولدر الدايم"
+    return None, None
 
 
 def missing():
     return [n for n in manifest() if not (ROOT / n).exists()]
 
 
-def from_drive(names):
-    d = drive_root()
-    if not d:
-        return names
-    log(f"بينسخ المعاينات من Drive: {d}")
+def copy_from(src, names):
     left = []
     for n in names:
-        src = d / n
-        if src.exists():
+        s = src / n
+        if s.exists():
             dst = ROOT / n
             dst.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(src, dst)
+            shutil.copy2(s, dst)
         else:
             left.append(n)
     return left
 
 
-def download():
-    CACHE.parent.mkdir(parents=True, exist_ok=True)
-    tmp = CACHE.with_suffix(".part")
-    log(f"بينزّل المعاينات من GitHub Release «{MEDIA_TAG}» ({PARTS} جزء، حوالي 180 MB) …")
+def download_into(folder):
+    """ينزّل الـRelease (20 جزء) ويفكه جوه الفولدر الدايم بنفس مسارات البلجن."""
+    folder.mkdir(parents=True, exist_ok=True)
+    tmp = folder / f".{ZIP_NAME}.part"
+    log(f"بينزّل المعاينات من GitHub Release «{MEDIA_TAG}» ({PARTS} جزء، حوالي 170 MB) في {folder} — مرة واحدة بس …")
     with open(tmp, "wb") as f:
         for i in range(1, PARTS + 1):
             with urllib.request.urlopen(f"{BASE}{ZIP_NAME}.{i:03d}") as r:
-                while True:
-                    b = r.read(1 << 20)
-                    if not b:
-                        break
-                    f.write(b)
+                shutil.copyfileobj(r, f, 1 << 20)
             log(f"  {i * 100 // PARTS}% (جزء {i} من {PARTS})")
-    os.replace(tmp, CACHE)
-
-
-def from_github(names):
-    if not CACHE.exists():
-        download()
-    want = set(names)
-    with zipfile.ZipFile(CACHE) as z:
+    with zipfile.ZipFile(tmp) as z:
         for n in z.namelist():
-            if n in want:
-                dst = ROOT / n
-                dst.parent.mkdir(parents=True, exist_ok=True)
-                dst.write_bytes(z.read(n))
-                want.discard(n)
-    return sorted(want)
+            if n.endswith("/") or ".." in Path(n).parts:
+                continue
+            dst = folder / n
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_bytes(z.read(n))
+    tmp.unlink()
 
 
-def cmd_status():
-    m, total, d = missing(), len(manifest()), drive_root()
-    src = f"Drive ({d})" if d else ("نسخة GitHub المحفوظة" if CACHE.exists() else "GitHub Release (تنزيل ~180 MB)")
-    if not m:
-        print(f"كل المعاينات موجودة ({total} ملف).")
-    else:
-        print(f"ناقص {len(m)} من {total} ملف معاينة. «حمّل الـpreview» هيجيبهم من: {src}.")
-
-
-def cmd_get():
+def fill(quiet=False):
     m = missing()
     if not m:
-        print("كل المعاينات موجودة بالفعل.")
-        return
+        if not quiet:
+            print("كل المعاينات موجودة بالفعل.")
+        return 0
+    src, kind = source()
+    if not src:
+        print(NEED)
+        return 3
     total = len(m)
-    m = from_drive(m)
-    if m:
-        m = from_github(m)
+    m = copy_from(src, m)
+    if m and kind != "Drive":                                 # الفولدر الدايم ناقص حاجة (معاينة جديدة) ← كمّله من GitHub
+        download_into(src)
+        m = copy_from(src, m)
     got = total - len(m)
-    print(f"تمام: اتحط {got} ملف معاينة في البلجن." + (f" لسه ناقص {len(m)}." if m else ""))
+    print(f"المعاينات: اتحط {got} ملف من {kind} ({src})." + (f" لسه ناقص {len(m)} — مش موجودين في {kind}." if m else ""))
+    return 0
+
+
+def cmd_auto(_):
+    return fill(quiet=True) if missing() else 0
+
+
+def cmd_get(_):
+    return fill()
+
+
+def cmd_status(_):
+    m, total = missing(), len(manifest())
+    src, kind = source()
+    if not m:
+        print(f"كل المعاينات موجودة ({total} ملف)." + (f" المكان الدايم: {kind} ({src})." if src else ""))
+    elif src:
+        print(f"ناقص {len(m)} من {total} ملف معاينة. هتتكمّل من {kind} ({src}) أول ما الصفحة تفتح أو تقول «حمّل الـpreview».")
+    else:
+        print(NEED)
+    return 0
+
+
+def cmd_set_folder(a):
+    if not a:
+        sys.exit("محتاج مسار الفولدر: set-folder \"D:\\Captain Video Previews\"")
+    folder = Path(os.path.expandvars(os.path.expanduser(a[0]))).resolve()
+    folder.mkdir(parents=True, exist_ok=True)
+    cfg = read_cfg()
+    cfg["captain_video_previews"] = str(folder).replace("\\", "/")
+    SUITE.parent.mkdir(parents=True, exist_ok=True)
+    SUITE.write_text(json.dumps(cfg, ensure_ascii=False, indent=4), encoding="utf-8")
+    print(f"الفولدر الدايم للمعاينات: {folder} (اتحفظ في {SUITE}).")
+    if [n for n in manifest() if not (folder / n).exists()]:
+        download_into(folder)
+    return fill()
 
 
 def main():
-    cmd = sys.argv[1] if len(sys.argv) > 1 else "get"
-    {"status": cmd_status, "get": cmd_get}.get(cmd, lambda: sys.exit(__doc__))()
+    cmd, rest = (sys.argv[1], sys.argv[2:]) if len(sys.argv) > 1 else ("get", [])
+    fn = {"auto": cmd_auto, "get": cmd_get, "status": cmd_status, "set-folder": cmd_set_folder}.get(cmd)
+    if not fn:
+        sys.exit(__doc__)
+    sys.exit(fn(rest) or 0)
 
 
 if __name__ == "__main__":

@@ -49,6 +49,21 @@ COPY_FROM_WORK = ("theme.json", "cut.json", "sfx.json", "facts.md", "fixes.json"
                   "scenes.js", "scenes-body.js", "vw-helpers.js", "style-helpers.js")
 
 
+_PREVIEWS_DONE = False
+
+
+def restore_previews():
+    """المعاينات مش جوه الريبو — كمّل الناقص من مكانها الدايم (Drive أو الفولدر اللي اتحدد) مرة واحدة لكل تشغيل."""
+    global _PREVIEWS_DONE
+    if _PREVIEWS_DONE:
+        return
+    _PREVIEWS_DONE = True
+    try:
+        subprocess.run([sys.executable, str(Path(__file__).with_name("46_media.py")), "auto"], timeout=1800)
+    except Exception as e:
+        print(f"المعاينات: {e}", file=sys.stderr)
+
+
 def log(*a):
     print(*a, file=sys.stderr)
 
@@ -271,6 +286,7 @@ def catalog_html():
 
 
 def cmd_catalog(a):
+    restore_previews()
     out = Path(a[a.index("--out") + 1]) if "--out" in a else HOME / "catalog.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(catalog_html(), encoding="utf-8")
@@ -279,6 +295,7 @@ def cmd_catalog(a):
 
 
 def cmd_serve(a):
+    restore_previews()
     import mimetypes, webbrowser
     from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
     from urllib.parse import unquote, urlparse

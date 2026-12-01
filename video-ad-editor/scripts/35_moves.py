@@ -26,7 +26,7 @@
 
   VAE_HOME=<مجلد> يغيّر مكان الحفظ (للتجربة) بدل ~/.video-ad-editor — مكتبات بايثون القياسية بس.
 """
-import json, os, re, sys, threading, webbrowser
+import json, os, re, subprocess, sys, threading, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse, unquote
@@ -55,6 +55,21 @@ def ensure_previews(moves_dir):
             for n in f.namelist():
                 if n.endswith(".mp4") and "/" not in n.strip("/").replace("previews/", "", 1) and not (d / Path(n).name).exists():
                     (d / Path(n).name).write_bytes(f.read(n))
+
+
+_PREVIEWS_DONE = False
+
+
+def restore_previews():
+    """المعاينات مش جوه الريبو — كمّل الناقص من مكانها الدايم (Drive أو الفولدر اللي اتحدد) مرة واحدة لكل تشغيل."""
+    global _PREVIEWS_DONE
+    if _PREVIEWS_DONE:
+        return
+    _PREVIEWS_DONE = True
+    try:
+        subprocess.run([sys.executable, str(Path(__file__).with_name("46_media.py")), "auto"], timeout=1800)
+    except Exception as e:
+        print(f"المعاينات: {e}", file=sys.stderr)
 
 
 def log(*a):
@@ -138,6 +153,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def serve(args):
+    restore_previews()
     ensure_previews(MOVES)
     port, do_open, timeout, i = 0, True, 1800, 0
     while i < len(args):

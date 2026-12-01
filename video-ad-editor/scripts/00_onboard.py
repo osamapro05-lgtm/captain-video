@@ -95,6 +95,7 @@ def on_accent(acc, ink, bg):
 
 def ensure_previews(moves_dir):
     """ملف البلقن (رفع تطبيق كلود، حد 200 ملف) يحمل المعاينات zip واحد — نفكّه أول مرة."""
+    restore_previews()
     import zipfile
     d, z = moves_dir / "previews", moves_dir / "previews.zip"
     if z.exists():                                        # يفك الناقص بس (تحديث البنك يضيف معاينات جديدة لمجلد مفكوك من قبل)
@@ -103,6 +104,21 @@ def ensure_previews(moves_dir):
             for n in f.namelist():
                 if n.endswith(".mp4") and "/" not in n.strip("/").replace("previews/", "", 1) and not (d / Path(n).name).exists():
                     (d / Path(n).name).write_bytes(f.read(n))
+
+
+_PREVIEWS_DONE = False
+
+
+def restore_previews():
+    """المعاينات مش جوه الريبو — كمّل الناقص من مكانها الدايم (Drive أو الفولدر اللي اتحدد) مرة واحدة لكل تشغيل."""
+    global _PREVIEWS_DONE
+    if _PREVIEWS_DONE:
+        return
+    _PREVIEWS_DONE = True
+    try:
+        subprocess.run([sys.executable, str(Path(__file__).with_name("46_media.py")), "auto"], timeout=1800)
+    except Exception as e:
+        print(f"المعاينات: {e}", file=sys.stderr)
 
 
 def log(*a):
