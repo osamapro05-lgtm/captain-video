@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""فيديوهات المعاينة (preview) بتاعة الستايلات والحركات — بتتنزّل لما المستخدم يطلبها بس.
+"""فيديوهات المعاينة (preview) بتاعة الستايلات والحركات — مش جوه الريبو عشان التسطيب والـupdate يبقوا سريعين.
 
-الريبو نفسه خفيف (من غير فيديوهات) عشان التسطيب والـupdate يبقوا سريعين.
-المعاينات كلها في ملف zip واحد على GitHub Release، والملف بيتحفظ مرة واحدة في
-~/.video-ad-editor/media/ فمش بيتنزّل تاني مع كل update — بيتفك بس.
+مكانها الأساسي: Google Drive — فولدر Captain Video
+  (`captain_video` في ~/.captain-suite/config.json، الافتراضي «<drive>/_AI Systems/Captain Video»).
+الملفات هناك بنفس مساراتها جوه البلجن (video-ad-editor/styles/<id>/preview-1.mp4 …)، وDrive بيزامنها
+على كل الأجهزة، فالسكريبت بينسخ منها من غير أي تنزيل.
+لو جهاز مفيهوش Drive: بينزّل من GitHub Release «media-v1» (20 جزء) ويحفظ نسخة في ~/.video-ad-editor/media/.
 
-  python3 scripts/46_media.py status   ← كام معاينة موجودة وكام ناقصة
-  python3 scripts/46_media.py get      ← «حمّل الـpreview»: ينزّل (لو مش متنزّل) ويفك الناقص
+  python3 scripts/46_media.py status   ← كام معاينة موجودة وكام ناقصة، ومنين هتيجي
+  python3 scripts/46_media.py get      ← «حمّل الـpreview»: من Drive الأول، وGitHub لو Drive مش موجود
 """
-import os, sys, zipfile, urllib.request
+import json, os, shutil, sys, zipfile, urllib.request
 from pathlib import Path
 
 try:
@@ -23,22 +25,63 @@ PARTS = 20                                                    # الـzip متق
 BASE = f"https://github.com/osamapro05-lgtm/captain-video/releases/download/{MEDIA_TAG}/"
 
 ROOT = Path(__file__).resolve().parent.parent.parent          # جذر البلجن (فيه video-ad-editor/ و _pkg/)
+MANIFEST = ROOT / "video-ad-editor" / "media-manifest.txt"   # كل ملفات المعاينة بمساراتها
 HOME = Path(os.environ.get("VAE_HOME") or (Path.home() / ".video-ad-editor"))
 CACHE = HOME / "media" / f"{MEDIA_TAG}-{ZIP_NAME}"
+SUITE = Path.home() / ".captain-suite" / "config.json"
 
 
 def log(*a):
     print(*a, file=sys.stderr, flush=True)
 
 
-def missing(z):
-    out = []
-    for n in z.namelist():
-        if n.endswith("/") or ".." in Path(n).parts or Path(n).is_absolute():
+def manifest():
+    return [l.strip() for l in MANIFEST.read_text(encoding="utf-8").splitlines()
+            if l.strip() and ".." not in Path(l.strip()).parts]
+
+
+def drive_root():
+    """فولدر Captain Video على Drive (فيه المعاينات كلها)، أو None لو مش موجود على الجهاز ده."""
+    cands = []
+    try:
+        cfg = json.loads(SUITE.read_text(encoding="utf-8-sig"))
+        if cfg.get("captain_video"):
+            cands.append(Path(cfg["captain_video"]))
+        for k in ("ai_systems",):
+            if cfg.get(k):
+                cands.append(Path(cfg[k]) / "Captain Video")
+        if cfg.get("drive"):
+            cands.append(Path(cfg["drive"]) / "_AI Systems" / "Captain Video")
+    except Exception:
+        pass
+    for c in cands:
+        try:
+            if c.is_dir() and c.resolve() != ROOT.resolve() and (c / "video-ad-editor").is_dir():
+                return c
+        except Exception:
             continue
-        if not (ROOT / n).exists():
-            out.append(n)
-    return out
+    return None
+
+
+def missing():
+    return [n for n in manifest() if not (ROOT / n).exists()]
+
+
+def from_drive(names):
+    d = drive_root()
+    if not d:
+        return names
+    log(f"بينسخ المعاينات من Drive: {d}")
+    left = []
+    for n in names:
+        src = d / n
+        if src.exists():
+            dst = ROOT / n
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst)
+        else:
+            left.append(n)
+    return left
 
 
 def download():
@@ -57,26 +100,40 @@ def download():
     os.replace(tmp, CACHE)
 
 
-def cmd_status():
+def from_github(names):
     if not CACHE.exists():
-        print("المعاينات لسه متنزّلتش على الجهاز ده. قول «حمّل الـpreview».")
-        return
+        download()
+    want = set(names)
     with zipfile.ZipFile(CACHE) as z:
-        m = missing(z)
-        print(f"المعاينات متنزّلة. ناقص {len(m)} من {len(z.namelist())} ملف في البلجن"
-              + (" — شغّل get يفكهم." if m else "."))
+        for n in z.namelist():
+            if n in want:
+                dst = ROOT / n
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                dst.write_bytes(z.read(n))
+                want.discard(n)
+    return sorted(want)
+
+
+def cmd_status():
+    m, total, d = missing(), len(manifest()), drive_root()
+    src = f"Drive ({d})" if d else ("نسخة GitHub المحفوظة" if CACHE.exists() else "GitHub Release (تنزيل ~180 MB)")
+    if not m:
+        print(f"كل المعاينات موجودة ({total} ملف).")
+    else:
+        print(f"ناقص {len(m)} من {total} ملف معاينة. «حمّل الـpreview» هيجيبهم من: {src}.")
 
 
 def cmd_get():
-    if not CACHE.exists():
-        download()
-    with zipfile.ZipFile(CACHE) as z:
-        m = missing(z)
-        for n in m:
-            dst = ROOT / n
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            dst.write_bytes(z.read(n))
-    print(f"تمام: اتحط {len(m)} ملف معاينة في البلجن." if m else "كل المعاينات موجودة بالفعل.")
+    m = missing()
+    if not m:
+        print("كل المعاينات موجودة بالفعل.")
+        return
+    total = len(m)
+    m = from_drive(m)
+    if m:
+        m = from_github(m)
+    got = total - len(m)
+    print(f"تمام: اتحط {got} ملف معاينة في البلجن." + (f" لسه ناقص {len(m)}." if m else ""))
 
 
 def main():

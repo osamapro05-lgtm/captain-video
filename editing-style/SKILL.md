@@ -14,7 +14,7 @@ description: ستايلات المونتاج — قسمين، Editing Styles (ب
 
 | طلب | اعمل |
 |---|---|
-| «حمّل الـpreview» / «نزّل المعاينات» / «الفيديوهات مش ظاهرة في الصفحة» | `python3 scripts/46_media.py get` بالخلفية (أول مرة ~180 MB من GitHub Release، بعد كده بيفك من النسخة المحفوظة في `~/.video-ad-editor/media/` من غير تنزيل). المعاينات مش جوه الريبو عشان التسطيب والـupdate يبقوا سريعين |
+| «حمّل الـpreview» / «نزّل المعاينات» / «الفيديوهات مش ظاهرة في الصفحة» | `python3 scripts/46_media.py get` بالخلفية. **مكان المعاينات الأساسي هو Drive:** فولدر Captain Video (`captain_video` في `~/.captain-suite/config.json`)، بنفس مساراتها جوه البلجن — السكريبت بينسخ منه من غير تنزيل. GitHub Release «media-v1» احتياطي بس لجهاز مفيهوش Drive. المعاينات مش جوه الريبو عشان التسطيب والـupdate يبقوا سريعين. ستايل جديد ليه preview؟ الفيديو يفضل في فولدر Drive ده، وزوّد مساره في `video-ad-editor/media-manifest.txt` |
 | «وريني الستايلات» / «صفحة البلجن» | `python3 scripts/42_style.py serve` بالخلفية، وقوله إن الصفحة اتفتحت. لو `python3 scripts/46_media.py status` قال المعاينات ناقصة، قوله إن الصفحة هتشتغل من غير فيديوهات ولو عايزها يقول «حمّل الـpreview». ⛔ متعرضش الستايلات واحد ورا التاني في الشات — الصفحة بتوريهم كلهم مرة واحدة (فيديو + اسم + سطر) في تبويبين، والقواعد بتتفتح لما يدوس على ستايل |
 | «منتج ده بستايل X» (X من Editing Styles) | `42_style.py show X` ← كمّل بسكل `video-ad-editor`، و`apply` بعد الخطوة 0.5 |
 | «بستايل موشن X» / X من Motion Editing Styles (`42_style.py list` القسم التاني) | فويس أوفر بس أو فيلم موشن ← سكل `motion-video` و`project.json ← "style": "<id>"`. ريل كلام ← `video-ad-editor` و`MV.useStyle('<id>')`. الدليل: `references/styles.md` |
