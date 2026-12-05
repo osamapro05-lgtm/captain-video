@@ -197,3 +197,7 @@ video-ad-editor/styles/vet-vision/poster-1.jpg
 video-ad-editor/styles/vet-vision/poster-2.jpg
 video-ad-editor/styles/vet-vision/preview-1.mp4
 video-ad-editor/styles/vet-vision/preview-2.mp4
+video-ad-editor/styles/creator-ad-style-2/poster-1.jpg
+video-ad-editor/styles/creator-ad-style-2/poster-2.jpg
+video-ad-editor/styles/creator-ad-style-2/preview-1.mp4
+video-ad-editor/styles/creator-ad-style-2/preview-2.mp4
