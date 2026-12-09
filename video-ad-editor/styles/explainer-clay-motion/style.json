@@ -1,0 +1,195 @@
+{
+  "id": "explainer-clay-motion",
+  "name": "Explainer Clay Motion",
+  "version": 1,
+  "createdAt": "2026-12-09",
+  "updatedAt": "2026-12-09",
+  "summary": "🔗 اتعمل من ريميك «Explainer Clay Motion — Claysplained» (مكتبة Captain Remake، ريفرنس 05). حدوتة صلصال بصوت راوي هادي («في يوم من الأيام، فلان كان…»): ديوراما صلصال سينمائية لكل جملة بإضاءة ذهبية دافية، عنوان القصة فوق أول 3ث، وكابشن serif جملة قصيرة على سطرين تحت (تركوازي أو أبيض بظل ناعم). مشهد لكل جملة والكاميرا بتزحف جوه الكليب، مزيكا حكايات مرحة pizzicato/بيانو تحت الصوت بـ ~16dB، ومؤثرات قليلة من جوه المشهد. النهاية كولباك لمشهد من الأول + كارت براند.",
+  "fits": "فويس أوفر راوي على كليبات صلصال متولّدة (من غير حد بيكلّم الكاميرا) 9:16 من 45 لـ180 ثانية: محتوى أورجانيك وريلز، وإعلانات story-driven TOF/MOF — إزاي المشكلة بدأت، ليه الحلول العادية مش بتنفع، حكاية المنتج أو المكوّن، خرافة مشهورة. مش للـ proof ولا testimonial ولا إعلان 15ث. لو عايز إعلان صلصال سريع بكلمة بكلمة في النص استخدم «Clay Motion». · 🔗 مربوط بـريميك «Explainer Clay Motion — Claysplained»: مكتبة Captain Remake (تبويب Remake Styles) — Google Drive: Captain Remake/References/05 Explainer Clay Motion — Claysplained (4 examples)",
+  "sources": [
+    "مرجع: 4 فيديوهات Claysplained (Louis Theroux 180ث، Trump vs Greenland 137ث، Lord Mandelson 73ث، Watergate 97ث) — اتفكّكوا بـ rea-video (اللقطات، الكابشن، stems الصوت والمزيكا والمؤثرات) — G:/My Drive/Captain Remake/References/05 Explainer Clay Motion — Claysplained (4 examples)/examples",
+    "الطريقة: تيوتوريال «I Built a Viral Faceless YouTube With MAGI-2 & Claude Code» (الصوت الأول، شيتات الشخصيات، جملة = مشهد، MAGI-2، 3 تراكات مزيكا + whooshes/impacts) — tutorial-transcript في نفس الفولدر",
+    "قواعد الريميك: Captain Remake → remake-video/references/explainer-clay-playbook.md (طريق F)"
+  ],
+  "previews": [
+    { "video": "preview-1.mp4", "poster": "poster-1.jpg", "title": "المرجع: Watergate (أول 30ث)" },
+    { "video": "preview-2.mp4", "poster": "poster-2.jpg", "title": "المرجع: Lord Mandelson (أول 30ث)" }
+  ],
+  "brand": {
+    "lock": false,
+    "note": "الستايل من غير براند: الكابشن تركوازي #2EE0F8 أو أبيض. عنوان القصة أبيض أو أحمر #E8261C (للفضايح/التحذير). ألوان العميل بتيجي في كارت النهاية والمنتج الحقيقي في المشهد.",
+    "colors": {
+      "cap": "#2EE0F8",
+      "capAlt": "#FFFFFF",
+      "shadow": "rgba(0,0,0,0.55)",
+      "title": "#FFFFFF",
+      "titleAlert": "#E8261C",
+      "endBg": "#E9E0CF",
+      "endInk": "#C8552B"
+    },
+    "logo": null
+  },
+  "theme": {
+    "font": "Amiri",
+    "fontLatin": "Crimson Pro",
+    "capStyle": "phrase",
+    "grade": "none",
+    "badgeUntil": 0,
+    "bar": false,
+    "cutPlan": {
+      "minSilence": 0.45,
+      "pad": 0.1,
+      "merge": 0.15,
+      "tail": 0.6
+    }
+  },
+  "studio": {},
+  "keyMoments": {
+    "what": "الافتتاح (العنوان + «في يوم من الأيام»)، نقطة التحول («لحد ما في يوم…» = الاكتشاف/المنتج)، والكولباك في الآخر.",
+    "count": "مشهد لكل جملة؛ لحظة مميزة واحدة بس (التحول).",
+    "treatment": "التحول: punch-in خفيف 1.04→1.08 على مدة الجملة + المزيكا تعلى 6–8dB + whoosh أو impact خفيف واحد. الكولباك: نفس مكان/حاجة من أول الفيديو. كلمة مفتاح ممكن تبقى حروف صلصال طالعة في المشهد نفسه (مش overlay).",
+    "hold": "المشهد قد جملته + 0.2–0.4ث نفَس. العنوان 2.5–3.5ث.",
+    "focus": "شخصية واحدة أو حاجة واحدة واضحة في نص الكادر، والخلفية blur.",
+    "captions": "الكابشن شغال طول الوقت، إلا تحت كارت النهاية لو فيه كلام عليه.",
+    "sound": "التحول: whoosh/impact واحد + المزيكا بتعلى. الأفعال جوه المشهد: ding/pop صغيرين."
+  },
+  "look": {
+    "family": "Cinematic claymation storybook explainer (Claysplained)",
+    "inOneLine": "ديوراما صلصال دافية زي فيلم ستوب موشن، وراوي بيحكي، وسطرين serif صغيرين تحت.",
+    "density": "خفيف جدا: الكابشن بس + العنوان في الأول + كارت الآخر. أي كلام تاني جوه الست (يافطة، نيون، ورقة، حروف صلصال).",
+    "color": "الصورة دافية (ذهبي/عسلي/خشب) — الكابشن تركوازي #2EE0F8 بيبان عليها، أو أبيض لو المشهد فاتح. العنوان أبيض، أو أحمر #E8261C لو القصة فضيحة/تحذير. كارت الآخر كريمي #E9E0CF بحبر برتقالي #C8552B أو لون البراند.",
+    "shapes": "مفيش كروت ولا بوكسات. الكلام على الصورة بظل ناعم بس.",
+    "lines": "مفيش.",
+    "graphics": "مفيش جرافيك مسطّح. overlay واحد مسموح كانتقال (صورة شفافة 35% فوق المشهد، زي علم أو خريطة) مرة أو مرتين في الفيديو.",
+    "surfaces": "الصورة ملء الشاشة طول الفيديو.",
+    "type": "كابشن: Amiri Bold (عربي) / Crimson Pro SemiBold (إنجليزي) 54–62px على 1080، سطرين بالكتير، 2–6 كلمات. عنوان: Amiri Bold / Crimson Pro Bold 110–130px كله capital في الإنجليزي، سطر 2–3 + سطر صغير 48px تحته (اسم السلسلة/البراند).",
+    "icons": "مفيش.",
+    "motion": "الكابشن بيظهر ويختفي من غير أنيميشن (أو fade 0.08ث). العنوان fade in 0.3ث وfade out 0.4ث. مفيش pop ولا bounce.",
+    "timing": "الكابشن بيتغيّر مع العبارة (phrase) — كل عبارة 2–6 كلمات بتقعد وقت نطقها. العنوان أول 2.5–3.5ث.",
+    "placement": "الكابشن متوسّط أفقياً، سنتره y≈1540 على 1920 (≈80%)، عرض ≤ 760px. العنوان سنتره y≈300 (فوق 20%). واترمارك/اسم البراند صغير 30px شفاف 70% على الشمال y≈1690 (اختياري).",
+    "brandTie": "كارت النهاية 2–3ث: اسم البراند + CTA («تابعنا لحكايات أكتر» أو خطوة المنتج) فوق آخر مشهد (الكولباك) أو على خلفية كريمي بكورة صلصال.",
+    "avoid": [
+      "كابشن كلمة بكلمة كبير في النص (ده Clay Motion العادي)",
+      "خط sans عريض أو إطار أسود تقيل حوالين الكلام",
+      "هايلايت لون على كلمة",
+      "كروت أو UI أو إيموجي",
+      "لوك CGI لامع أو Pixar",
+      "زوم رقمي فوق حركة الكليب في كل لقطة",
+      "مؤثر على كل قطع"
+    ]
+  },
+  "camera": {
+    "principle": "الحركة جوه الكليب نفسه: push-in بطيء أو drift أو pan أو crane down — زي فيلم. المونتاج مبيضيفش حركة غير على التحول.",
+    "moves": "punch-in خفيف 1.04→1.08 على جملة التحول بس. لقطة صورة ثابتة (العنوان أو لقطة رخيصة في النص): Ken Burns بطيء 1.00→1.06 على مدتها.",
+    "handheld": "لا.",
+    "transitions": "قطع نضيف على أول كلمة في الجملة الجديدة. dissolve/overlay 0.4–0.6ث مرة أو مرتين بس (تغيير مكان كبير أو ذكرى).",
+    "grade": "زي ما هو — دافي من التوليد. مفيش LUT.",
+    "avoid": [
+      "whip",
+      "zoom transitions",
+      "shake",
+      "flash"
+    ]
+  },
+  "cut": {
+    "silence": "remove-long",
+    "stumbles": "remove",
+    "repeats": "keep-second",
+    "tail": 0.6,
+    "notes": [
+      "الصوت TTS راوي — سيب الوقفات الطبيعية بين الجمل (0.3–0.45ث)، ده جزء من إحساس الحكاية. شيل اللي أطول من كده بس.",
+      "مشهد جديد مع كل جملة، والقطع على أول كلمة فيها.",
+      "الكليبات صامتة — لو جه فيها صوت اكتمه.",
+      "الكليب أطول من الجملة بـ 0.5ث عشان تقطع في النص الهادي منه."
+    ]
+  },
+  "layout": {
+    "principle": "شكل واحد: ملء الشاشة. الحدوتة بتتشرح بالمشهد نفسه (المكان، الشخصيات، الإكسسوار)، والكابشن بيمشي مع الراوي.",
+    "pace": "متوسط وثابت: 3–6ث للمشهد (متوسط الأمثلة ~3.6–4ث).",
+    "frame": "البداية: البطل في مكانه العادي + العنوان فوق. النهاية: الكولباك (نفس المكان/الحاجة من الأول بلمسة) + كارت البراند.",
+    "captionsVsGraphics": "الكابشن هو الكلام المنطوق بالظبط. الكلمات جوه المشهد (يافطة، حروف صلصال) نكتة أو كلمة مفتاح، مش تكرار للكابشن.",
+    "tools": {
+      "R_FULL": "ملء الشاشة",
+      "overlay": "phrase caption (serif) + title (first 3s) + end card"
+    }
+  },
+  "captions": {
+    "style": "phrase",
+    "hot": "مفيش — كل الكابشن لون واحد.",
+    "rules": [
+      "عبارة 2–6 كلمات على سطرين بالكتير، بتتغيّر مع الكلام. اقسم على الوقفات الطبيعية (بعد الفاصلة، قبل «و»/«لما»).",
+      "serif: Amiri Bold عربي / Crimson Pro SemiBold إنجليزي، 54–62px.",
+      "تركوازي #2EE0F8 بظل ناعم rgba(0,0,0,.55) blur 8px offset 2px — أبيض لو المشهد فاتح جدا.",
+      "y≈1540 (≈80% من الطول)، متوسّط.",
+      "الأرقام إنجليزي. اكتب الكلام زي ما اتقال باللهجة، وعلامات الترقيم بتاعة الجملة (، . ؟ …) بتفضل.",
+      "مفيش أنيميشن على الكلمات."
+    ]
+  },
+  "sound": {
+    "character": "راوي حكايات هادي ودافي (TTS، صوت رجالي واطي ~130Hz في الأمثلة)، deadpan وسرعة متوسطة بوقفات. تحته تراك مزيكا حكايات مرح وشقي طول الفيديو.",
+    "role": "المزيكا بتقول «دي حكاية» والضحكة بتيجي من إن الكلام جد. المؤثرات بتسمّع حاجة بتحصل في المشهد، مش بتعلّم القطع.",
+    "when": "مؤثر لما فعل في المشهد يحصل (رسالة اتبعتت = ding، يافطة/حروف ظهرت = pop، انتقال مكان كبير = whoosh، مكان فيه صوت مميز في الكولباك = ambience/rumble) + whoosh/impact واحد على التحول.",
+    "weight": "المزيكا ~16–17dB تحت الصوت (اتقاس: 17.2 و15.7dB). المؤثرات خفيفة 14–20dB تحت الصوت، وambience المكان أوطى.",
+    "density": "قليل جدا: ~1 مؤثر كل 15ث (7–11 في 1.5–3 دقايق). مفيش مؤثر على كل قطع.",
+    "sync": "على أول فريم للفعل في المشهد، أو على أول كلمة في جملة التحول.",
+    "silence": "مفيش ducking — المزيكا بنفس المستوى في السكتات. مفيش سكوت كامل غير آخر نص ثانية.",
+    "loudness": "الصوت −14 LUFS، المزيكا 16–18dB تحته، peak ≤ −1dBTP.",
+    "variety": "ding · pop · whoosh خفيف · impact ناعم · ambience المكان (هليكوبتر، شارع، مكتب). مفيش ريزر ولا ضربات تريلر.",
+    "music": "تراك واحد طول الفيديو: whimsical storybook underscore — F major، 125–155 BPM خفيف ونطّاط، pizzicato strings + بيانو ناعم + كلارينيت/باسون + جلوكنسبيل. دافي (75–90% من الطاقة تحت 500Hz)، من غير درامز ولا فوكال. بيعلى 6–8dB شوية على التحول وتحت كارت النهاية، وfade مع آخر جملة.",
+    "musicPrompt": "Whimsical British storybook underscore for a narrated claymation story, F major, light bouncy 130-150 BPM, pizzicato strings, soft felt piano, clarinet and bassoon, gentle glockenspiel accents, warm and slightly mischievous like a children's bedtime story told about something serious. No drums, no vocals, sparse arrangement that leaves room for narration. Small playful swell around the middle turn, gentle resolving ending. Exactly <N> seconds. Make 3 versions.",
+    "sfxPrompt": "Short clean sound effects for a claymation story, each a separate file: soft bell ding, small clay pop, light paper whoosh, soft cinematic impact, gentle magical shimmer, room tone for <place>. Subtle, not cartoonish, no music.",
+    "tools": "المزيكا: 3 تراكات بطول الفيديو (ElevenLabs Music أو Higgsfield) واسمعهم تحت الفويس واختار (زي التيوتوريال). المؤثرات: ElevenLabs Sound Effects، أو مكتبة المؤثرات الحقيقية لو موجودة على الجهاز. ⛔ متستخدمش 05_sfx.py (صوت متولّد بالكود).",
+    "avoid": [
+      "مزيكا تريند أو إلكترونيك أو درامز",
+      "ضربات تقيلة أو ريزر",
+      "مؤثر على كل قطع",
+      "ducking قوي بيخلّي المزيكا تطلع وتنزل"
+    ],
+    "outro": 2.5
+  },
+  "remake": {
+    "reference": "G:/My Drive/Captain Remake/References/05 Explainer Clay Motion — Claysplained (4 examples)/reference.mp4",
+    "audio": "voiceover",
+    "bpm": 140,
+    "textBeats": [
+      { "t": 0.0, "role": "title", "chars": 22 },
+      { "t": 0.0, "role": "open", "chars": 30 },
+      { "t": 3.0, "role": "want", "chars": 30 }
+    ],
+    "examples": [],
+    "reference_id": "explainer-clay-motion",
+    "library": "Captain Remake System → Remake Styles",
+    "drive": "G:/My Drive/Captain Remake/References/05 Explainer Clay Motion — Claysplained (4 examples)",
+    "playbook": "STYLE.md في فولدر الريفرنس (explainer-clay-playbook.md)"
+  },
+  "cover": "كفر: البطل الصلصال في مكانه العادي بتعبير واضح + عنوان القصة فوق.",
+  "hook": {
+    "what": "أول 3ث: عنوان القصة فوق (2–5 كلمات) + سطر صغير تحته، والراوي بيبدأ «في يوم من الأيام، <البطل> كان…».",
+    "text": "العنوان من فكرة القصة، مش من الجملة الأولى."
+  },
+  "examples": {
+    "note": "اللي اتعمل في المراجع، كمثال بس — متتنسخش، ومفيش شخصيات حقيقية معروفة في إعلانات العملاء.",
+    "seen": [
+      "البطل على مكتبه بيكتب على كمبيوتر قديم (الافتتاح)",
+      "حروف صلصال MANOSPHERE طالعة في الهوا فوق البطل",
+      "إيد صلصال بنفسجي بتسحبه جوه الشاشة («اتسحب»)",
+      "صحرا فيها صبار بعضلات («الهوا السخن»)",
+      "بطل بيعيط بدموع صلصال كبيرة وبياكل آيس كريم «Man-Cream»",
+      "صور في براويز على حيطة خضرا (الذكريات/الأصحاب)",
+      "دارتس عليها ورقة «Iran» (النكتة في كلمة جوه المشهد)",
+      "كولباك: آخر ركبة في نفس الهليكوبتر بتاعة الأول"
+    ],
+    "seenLayout": [
+      "ملء الشاشة طول الفيديو",
+      "عنوان فوق أول 3ث (أبيض أو أحمر serif)",
+      "كابشن serif تركوازي/أبيض سطرين عند 80%",
+      "علم شفاف overlay كانتقال مرة واحدة",
+      "كارت نهاية: tagline كريمي + لوجو كورة صلصال، أو CLAYSPLAINED + FOLLOW & LIKE فوق آخر مشهد"
+    ],
+    "seenSound": [
+      "راوي TTS رجالي هادي deadpan",
+      "مزيكا حكايات F major (129 و157 BPM) طول الفيديو ~16dB تحت الصوت من غير ducking",
+      "7–11 مؤثر بس: ding×3 على «بعتوا فريق سري»، whoosh على انتقال، pop على يافطة، rumble الهليكوبتر في الكولباك"
+    ]
+  }
+}

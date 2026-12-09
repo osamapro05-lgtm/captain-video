@@ -1,0 +1,167 @@
+{
+  "id": "clay-motion",
+  "name": "Clay Motion",
+  "version": 1,
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29",
+  "summary": "🔗 اتعمل من ريميك «Clay Motion — صلصال ستوب موشن» (مكتبة Captain Remake، ريفرنس 03). فويس أوفر على كليبات صلصال ستوب موشن صامتة: بطل صلصال واحد، cross-section بيورّي السبب الخفي، X أحمر صلصال على الحلول اللي فشلت، وبعدين المنتج الحقيقي (مش صلصال) بإضاءة بطولية. الكابشن كلمة واحدة كبيرة في نص الشاشة كلمة بكلمة، أبيض عريض مدوّر بإطار أسود. قطع كل 2–4ث مع كل فكرة، وSFX خفيف: pop للرموز وthud للـ X.",
+  "fits": "فويس أوفر على كليبات صلصال متولّدة (من غير متكلم للكاميرا) 9:16 من 45 لـ75 ثانية، TOF وMOF: شرح سبب خفي وإزاي المنتج بيشتغل. مش للـ proof ولا testimonial. · 🔗 مربوط بـريميك «Clay Motion — صلصال ستوب موشن»: الريفرنس في مكتبة Captain Remake https://claude.ai/artifact/9mNb6JqbJ2Ao3PKoi9dr2X — والملفات في Google Drive: Captain Remake/References/03 Clay Motion — Regrowth (3 examples)",
+  "sources": [
+    "مرجع: 3 إعلانات Regrowth+ (01 و02 و04، 62–72ث) — G:/My Drive/Captain Remake/References/03 Clay Motion — Regrowth (3 examples)/examples",
+    "قواعد: STYLE.md في نفس الفولدر (clay-playbook قسم 4) + تفضيلات Captain Creatives (Claymation)"
+  ],
+  "previews": [
+    {
+      "video": "preview-1.mp4",
+      "poster": "poster-1.jpg",
+      "title": "المرجع: أمثلة Regrowth+"
+    }
+  ],
+  "brand": {
+    "lock": false,
+    "note": "الستايل من غير براند: كابشن أبيض بإطار أسود. ألوان العميل بتيجي من المنتج الحقيقي في المشهد.",
+    "colors": {
+      "bg": "#000000",
+      "ink": "#FFFFFF",
+      "stroke": "#000000",
+      "acc": "#E53935",
+      "ok": "#43A047",
+      "gold": "#E0B44A"
+    },
+    "logo": null
+  },
+  "theme": {
+    "font": "Cairo",
+    "capStyle": "word",
+    "grade": "none",
+    "badgeUntil": 0,
+    "bar": false,
+    "cutPlan": {
+      "minSilence": 0.3,
+      "pad": 0.06,
+      "merge": 0.1,
+      "tail": 0.3
+    }
+  },
+  "studio": {},
+  "keyMoments": {
+    "what": "الهوك (البطل في الموقف بتعبير قوي)، السبب الخفي (cross-section)، الحلول اللي فشلت (X أحمر)، كشف المنتج الحقيقي، والعرض.",
+    "count": "صورة جديدة لكل beat مشكلة أو حل.",
+    "treatment": "الرموز منحوتة صلصال جوه المشهد (X، ✓، %، بادج) — المونتاج بيضيف بس الكابشن والـ SFX. كشف المنتج: قطع نضيف + pop.",
+    "hold": "قد الجملة بتاعتها، مش أكتر.",
+    "focus": "حاجة واحدة واضحة في الكادر تمثّل الجملة.",
+    "captions": "الكابشن كلمة بكلمة شغال طول الوقت.",
+    "sound": "pop مع ظهور الرموز، thud مع الـ X."
+  },
+  "look": {
+    "family": "Handmade stop-motion claymation voice-over",
+    "inOneLine": "صلصال مطفي ببصمات صوابع في ست صغير، وكلمة واحدة كبيرة في النص كلمة بكلمة.",
+    "density": "الكابشن بس فوق الصورة. أي كلام تاني جوه المشهد منحوت صلصال.",
+    "color": "ألوان الصلصال زي ما هي. الكابشن أبيض #FFFFFF بإطار أسود #000. أحمر للـ X، أخضر للـ ✓، دهبي للبادج — كلهم صلصال مش overlay.",
+    "shapes": "مفيش كروت. الكلمة لوحدها بإطار أسود 8–10px.",
+    "lines": "مفيش.",
+    "graphics": "مفيش جرافيك مسطّح. كل رمز جوه الست صلصال.",
+    "surfaces": "الصورة ملء الشاشة طول الفيديو.",
+    "type": "Cairo Black أو خط عريض مدوّر، 110–140px على 1080، كلمة واحدة.",
+    "icons": "مفيش.",
+    "motion": "الكليبات stop motion بخطوات 12 fps. الكلمة بتطلع pop scale 0.8→1 في 0.12ث.",
+    "timing": "كلمة وقت نطقها بالظبط. قطع كل 2–4ث.",
+    "placement": "الكلمة متوسّطة أفقياً، سنترها y≈960 (نص الشاشة).",
+    "brandTie": "المنتج الحقيقي في الآخر مع العرض والـ CTA.",
+    "avoid": [
+      "overlay مسطّح أو كروت أو UI",
+      "كابشن سطر كامل",
+      "لوك CGI أو لامع أو Pixar",
+      "smooth interpolation أو motion blur",
+      "لقطة أطول من جملتها"
+    ]
+  },
+  "camera": {
+    "principle": "الحركة كلها جوه الكليب (stop motion). المونتاج مبيضيفش حركة كاميرا.",
+    "moves": "مفيش زوم رقمي، إلا punch-in خفيف 1.05 على كشف المنتج.",
+    "handheld": "لا.",
+    "transitions": "قطع عادي على الكلام.",
+    "grade": "زي ما هو — grain خفيف جاي من التوليد.",
+    "avoid": [
+      "whip",
+      "zoom transitions",
+      "LUT"
+    ]
+  },
+  "cut": {
+    "silence": "remove-long",
+    "stumbles": "remove",
+    "repeats": "keep-second",
+    "tail": 0.3,
+    "notes": [
+      "الصوت TTS فمفيش تهتهة. شيل السكتات اللي أطول من 0.3ث.",
+      "صورة جديدة مع كل فكرة.",
+      "الكليبات صامتة — لو جه فيها صوت اكتمه."
+    ]
+  },
+  "layout": {
+    "principle": "شكل واحد: ملء الشاشة. الشرح جوه المشهد الصلصال نفسه.",
+    "pace": "سريع وثابت: 2–4ث للقطة.",
+    "frame": "البداية: البطل في الموقف بتعبير قوي. النهاية: المنتج الحقيقي + بادج العرض + البطل بيشاور.",
+    "captionsVsGraphics": "الكابشن هو الكلام المنطوق. رموز الصلصال معلومة واحدة (X، %، 30 DAYS) مش تكرار للكابشن.",
+    "tools": {
+      "R_FULL": "ملء الشاشة",
+      "overlay": "word caption"
+    }
+  },
+  "captions": {
+    "style": "word",
+    "hot": "مفيش لون — كله أبيض بإطار أسود.",
+    "rules": [
+      "كلمة واحدة بس على الشاشة، وقت نطقها.",
+      "أبيض عريض مدوّر بإطار أسود.",
+      "نص الشاشة بالظبط.",
+      "الأرقام إنجليزي.",
+      "اكتب الكلام زي ما اتقال باللهجة."
+    ]
+  },
+  "sound": {
+    "character": "فويس أوفر واضح، ومزيكا خفيفة مرحة تحت.",
+    "role": "SFX بيعلّم ظهور الرموز والـ X.",
+    "when": "رمز صلصال بيظهر (pop)، X بيخبط (thud)، كشف المنتج.",
+    "weight": "خفيف، تحت الصوت بـ 10–14dB.",
+    "density": "مؤثر كل 3–5ث.",
+    "sync": "على أول فريم للرمز.",
+    "silence": "المزيكا بتوطى على السبب الخفي.",
+    "loudness": "الصوت −14 LUFS، المزيكا 18–22dB تحته.",
+    "variety": "pop وthud وwhoosh خفيف بس.",
+    "avoid": [
+      "ضربات تقيلة",
+      "مزيكا تريند عالية"
+    ],
+    "outro": 0
+  },
+  "remake": {
+    "reference": "G:/My Drive/Captain Remake/References/03 Clay Motion — Regrowth (3 examples)/reference.mp4",
+    "audio": "voiceover",
+    "bpm": null,
+    "textBeats": [],
+    "examples": [],
+    "reference_id": "clay-motion",
+    "library": "https://claude.ai/artifact/9mNb6JqbJ2Ao3PKoi9dr2X",
+    "drive": "G:/My Drive/Captain Remake/References/03 Clay Motion — Regrowth (3 examples)",
+    "playbook": "STYLE.md في فولدر الريفرنس (clay-playbook.md)"
+  },
+  "cover": "كفر: البطل الصلصال في الموقف بتعبير قوي.",
+  "examples": {
+    "note": "اللي اتعمل في المرجع، كمثال بس.",
+    "seen": [
+      "البطل في الشاور والشعر في إيده",
+      "cross-section للفروة والبصيلة مسدودة",
+      "حلول معروفة عليها X أحمر صلصال",
+      "المنتج الحقيقي على ستاند بإضاءة بطولية",
+      "بادج دهبي 30 DAYS MONEY BACK"
+    ],
+    "seenLayout": [
+      "ملء الشاشة طول الفيديو"
+    ],
+    "seenSound": [
+      "فويس أوفر + SFX خفيف pop/thud"
+    ]
+  }
+}

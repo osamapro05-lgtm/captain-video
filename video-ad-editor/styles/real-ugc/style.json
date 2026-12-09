@@ -1,0 +1,163 @@
+{
+  "id": "real-ugc",
+  "name": "Real UGC",
+  "version": 1,
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29",
+  "summary": "🔗 اتعمل من ريميك «Real UGC — من 3 تيوتوريالز» (مكتبة Captain Remake، ريفرنس 02). إعلان AI UGC يبان بوست حقيقي في الفيد: فويس أوفر عربي (من غير lip-sync) فوق B-roll لكرييتور متولّد من فريم آيفون حقيقي، ورجوع للوش كتير وقصير. كابشن بسيط من غير جرافيك تقيل، قطع كل 0.8–1.2ث، لبس مختلف كل مشهد، ونقلة لمكان جديد عند ~60% وده مكان ظهور المنتج.",
+  "fits": "فويس أوفر على لقطات B-roll لكرييتور متولّد (الأفاتار مبيتكلمش للكاميرا) 9:16 من 20 لـ45 ثانية. أحسن حاجة لإعلانات UGC تيك توك/إنستجرام. · 🔗 مربوط بـريميك «Real UGC — من 3 تيوتوريالز»: الريفرنس في مكتبة Captain Remake https://claude.ai/artifact/9mNb6JqbJ2Ao3PKoi9dr2X — والملفات في Google Drive: Captain Remake/References/02 Real AI UGC — 3 tutorials (no reference)",
+  "sources": [
+    "مرجع: 3 تيوتوريالز AI UGC (kvf2lRSGixg، 6rW-sH74A64، TeZ6m024RTE) — التفريغ في G:/My Drive/Captain Remake/References/02 Real AI UGC — 3 tutorials (no reference)/tutorials",
+    "قواعد: STYLE.md في نفس الفولدر (real-ugc-playbook قسم 5)"
+  ],
+  "previews": [
+    {
+      "video": "preview-1.mp4",
+      "poster": "poster-1.jpg",
+      "title": "المرجع: أمثلة التيوتوريالز"
+    }
+  ],
+  "brand": {
+    "lock": false,
+    "note": "من غير براند — الهدف إنه يبان بوست عادي.",
+    "colors": {
+      "bg": "#000000",
+      "ink": "#FFFFFF",
+      "stroke": "#000000",
+      "acc": "#FFFFFF"
+    },
+    "logo": null
+  },
+  "theme": {
+    "font": "Cairo",
+    "capStyle": "shadow",
+    "grade": "none",
+    "badgeUntil": 0,
+    "bar": false,
+    "cutPlan": {
+      "minSilence": 0.25,
+      "pad": 0.05,
+      "merge": 0.1,
+      "tail": 0.3
+    }
+  },
+  "studio": {},
+  "keyMoments": {
+    "what": "الهوك (وش الكرييتور)، المشكلة، النقلة لمكان جديد عند ~60% مع ظهور المنتج، والـ CTA.",
+    "count": "رجوع للوش كل 3–5ث.",
+    "treatment": "مفيش جرافيك — اللحظة المهمة بتتعمل بقطع للوش أو بالنقلة للمكان الجديد.",
+    "hold": "0.8–1.2ث للقطة، والوش أقصر.",
+    "focus": "الكرييتور والمنتج.",
+    "captions": "الكابشن البسيط شغال طول الوقت.",
+    "sound": "مفيش مؤثرات تقريباً."
+  },
+  "look": {
+    "family": "Native UGC — iPhone footage, no ad look",
+    "inOneLine": "لقطات آيفون عادية لكرييتور، وكابشن أبيض بسيط — زي أي بوست في الفيد.",
+    "density": "الكابشن بس.",
+    "color": "الصورة زي ما هي، إضاءة بيت هادية ومفيش أبيض محروق. الكابشن أبيض بظل خفيف.",
+    "shapes": "مفيش.",
+    "lines": "مفيش.",
+    "graphics": "مفيش — أي جرافيك بيبيّن إنه إعلان.",
+    "surfaces": "ملء الشاشة طول الفيديو.",
+    "type": "Cairo Bold حوالي 60px أبيض بظل، 2–4 كلمات.",
+    "icons": "مفيش.",
+    "motion": "الكابشن بيطلع قطع من غير أنيميشن.",
+    "timing": "قطع كل 0.8–1.2ث. الكابشن ماشي مع الكلام.",
+    "placement": "الكابشن متوسّط، سنتره y≈1250 — بعيد عن الوش.",
+    "brandTie": "المنتج بيظهر في إيد الكرييتور في المكان الجديد، مش كارت.",
+    "avoid": [
+      "جرافيك أو كروت أو موشن",
+      "كابشن ملوّن أو بأنيميشن",
+      "شكل سينمائي أو LUT",
+      "A-roll لوحده من غير B-roll",
+      "الأفاتار بيتكلم للكاميرا (عربي = من غير lip-sync)"
+    ]
+  },
+  "camera": {
+    "principle": "الكاميرا آيفون: رجّة إيد طبيعية من التوليد. المونتاج مبيضيفش حركة.",
+    "moves": "مفيش.",
+    "handheld": "طبيعي من اللقطة.",
+    "transitions": "قطع عادي. نقلة واضحة لمكان جديد عند ~60%.",
+    "grade": "زي ما هو.",
+    "avoid": [
+      "zoom transitions",
+      "whip",
+      "LUT"
+    ]
+  },
+  "cut": {
+    "silence": "remove-long",
+    "stumbles": "remove",
+    "repeats": "keep-second",
+    "tail": 0.3,
+    "notes": [
+      "B-roll تحت الفويس أوفر طول الوقت، ورجوع للوش كتير وقصير.",
+      "لبس مختلف كل مشهد، والتفاصيل الثابتة (خاتم، ساعة، سماعة) زي ما هي.",
+      "تغيير المكان عند ~60% وده مكان المنتج."
+    ]
+  },
+  "layout": {
+    "principle": "شكل واحد: ملء الشاشة. الإعلان لازم ميبانش إعلان.",
+    "pace": "سريع وثابت.",
+    "frame": "البداية على وش الكرييتور. النهاية المنتج في إيده + CTA في الكابشن.",
+    "captionsVsGraphics": "الكابشن بس، مفيش جرافيك.",
+    "tools": {
+      "R_FULL": "ملء الشاشة",
+      "overlay": "simple caption"
+    }
+  },
+  "captions": {
+    "style": "shadow",
+    "hot": "مفيش كلمة ملوّنة.",
+    "rules": [
+      "أبيض بظل خفيف من غير كارت.",
+      "2–4 كلمات، سطر واحد.",
+      "بيطلع قطع.",
+      "بعيد عن الوش (y≈1250).",
+      "اكتب الكلام زي ما اتقال باللهجة."
+    ]
+  },
+  "sound": {
+    "character": "فويس أوفر طبيعي كأنه بيكلّم صاحبه، ومزيكا خفيفة جداً أو من غير.",
+    "role": "مفيش مؤثرات تقريباً — الإعلان بيبان بوست.",
+    "when": "النقلة للمكان الجديد بس (لو محتاج).",
+    "weight": "خفيف جداً.",
+    "density": "0–2 طول الفيديو.",
+    "sync": "على القطع.",
+    "silence": "عادي.",
+    "loudness": "الصوت −14 LUFS، المزيكا 20dB+ تحته.",
+    "variety": "واحد بس.",
+    "avoid": [
+      "ووش وضربات",
+      "مزيكا إعلانات"
+    ],
+    "outro": 0
+  },
+  "remake": {
+    "reference": "G:/My Drive/Captain Remake/References/02 Real AI UGC — 3 tutorials (no reference)/reference.mp4",
+    "audio": "voiceover",
+    "bpm": null,
+    "textBeats": [],
+    "examples": [],
+    "reference_id": "real-ugc",
+    "library": "https://claude.ai/artifact/9mNb6JqbJ2Ao3PKoi9dr2X",
+    "drive": "G:/My Drive/Captain Remake/References/02 Real AI UGC — 3 tutorials (no reference)",
+    "playbook": "STYLE.md في فولدر الريفرنس (real-ugc-playbook.md)"
+  },
+  "cover": "كفر: وش الكرييتور في فريم آيفون عادي.",
+  "examples": {
+    "note": "من التيوتوريالز، كمثال بس.",
+    "seen": [
+      "كرييتورة على الكنبة مايلة للكاميرا",
+      "B-roll في كافيه بلبس مختلف",
+      "نقلة من الأوضة للشارع عند ~60%"
+    ],
+    "seenLayout": [
+      "ملء الشاشة طول الفيديو"
+    ],
+    "seenSound": [
+      "فويس أوفر من غير مؤثرات"
+    ]
+  }
+}
